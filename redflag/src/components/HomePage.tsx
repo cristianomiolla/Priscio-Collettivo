@@ -248,7 +248,7 @@ export default function HomePage({ onStart }: HomePageProps) {
       >
         <img src={`${import.meta.env.BASE_URL}logopriscio.svg`} alt="Priscio Studio" style={{ height: 16, width: 16 }} />
         <a
-          href="https://www.prisciocollettivo.com/"
+          href="https://www.prisciostudio.it/"
           target="_blank"
           rel="noopener noreferrer"
           style={{ color: 'inherit', textDecoration: 'none' }}
