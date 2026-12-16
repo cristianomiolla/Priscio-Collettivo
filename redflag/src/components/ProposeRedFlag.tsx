@@ -43,8 +43,7 @@ export default function ProposeRedFlag({ onClose }: ProposeRedFlagProps) {
         alignItems: 'center',
         justifyContent: 'center',
         padding: 16,
-        background: 'rgba(26,26,46,0.5)',
-        backdropFilter: 'blur(8px)',
+        background: 'rgba(26,26,46,0.6)',
         animation: 'fadeIn 0.2s ease-out',
       }}
       onClick={onClose}

@@ -69,7 +69,6 @@ export default function SetupPage({ onStart, onBack }: SetupPageProps) {
           top: 0,
           zIndex: 20,
           background: 'rgba(240,240,240,0.95)',
-          backdropFilter: 'blur(16px)',
           borderBottom: '1px solid rgba(0,0,0,0.06)',
         }}
       >

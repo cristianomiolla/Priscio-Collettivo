@@ -6,7 +6,7 @@ import redflagsData from '../data/redflags.json';
 
 const allRedFlags: RedFlag[] = redflagsData as RedFlag[];
 
-// --- Green flags (positive traits shown with 5% chance) ---
+// --- Green flags (positive traits shown with GREEN_FLAG_CHANCE probability) ---
 
 const greenFlags: RedFlag[] = [
   { id: 9000, category: 'green', image: '', maleText: 'È molto ricco', femaleText: 'È molto ricca' },
@@ -48,7 +48,6 @@ export function createPlayer(name: string, partnerGender: Gender): Player {
     totalAttempts: 0,
     currentStageIndex: 0,
     currentPartnerName: null,
-    usedFlagIds: new Set(),
   };
 }
 
@@ -164,16 +163,12 @@ export function acceptFlag(state: GameState): GameState {
   const players = state.players.map((p) => {
     if (p.id !== turn.playerId) return p;
 
-    const newUsedIds = new Set(p.usedFlagIds);
-    newUsedIds.add(turn.redFlag.id);
-
     return {
       ...p,
       acceptedFlags: [...p.acceptedFlags, { flag: turn.redFlag, stageIndex: p.currentStageIndex }],
       totalAttempts: p.totalAttempts + 1,
       currentStageIndex: p.currentStageIndex + 1,
       currentPartnerName: turn.partner.name,
-      usedFlagIds: newUsedIds,
     };
   });
 
@@ -235,15 +230,11 @@ export function rejectFlag(state: GameState): GameState {
   const players = state.players.map((p) => {
     if (p.id !== turn.playerId) return p;
 
-    const newUsedIds = new Set(p.usedFlagIds);
-    newUsedIds.add(turn.redFlag.id);
-
     return {
       ...p,
       rejectedCount: p.rejectedCount + 1,
       totalAttempts: p.totalAttempts + 1,
       currentStageIndex: 0,
-      usedFlagIds: newUsedIds,
     };
   });
 
@@ -286,9 +277,6 @@ export function acceptGreenFlag(state: GameState): GameState {
   const players = state.players.map((p) => {
     if (p.id !== originalTurn.playerId) return p;
 
-    const newUsedIds = new Set(p.usedFlagIds);
-    newUsedIds.add(originalTurn.redFlag.id);
-
     return {
       ...p,
       acceptedFlags: [
@@ -299,7 +287,6 @@ export function acceptGreenFlag(state: GameState): GameState {
       totalAttempts: p.totalAttempts + 1,
       currentStageIndex: p.currentStageIndex + 1,
       currentPartnerName: originalTurn.partner.name,
-      usedFlagIds: newUsedIds,
     };
   });
 
@@ -352,15 +339,11 @@ export function rejectGreenFlag(state: GameState): GameState {
   const players = state.players.map((p) => {
     if (p.id !== originalTurn.playerId) return p;
 
-    const newUsedIds = new Set(p.usedFlagIds);
-    newUsedIds.add(originalTurn.redFlag.id);
-
     return {
       ...p,
       rejectedCount: p.rejectedCount + 1,
       totalAttempts: p.totalAttempts + 1,
       currentStageIndex: 0,
-      usedFlagIds: newUsedIds,
     };
   });
 
@@ -430,9 +413,6 @@ export function acceptExPartner(state: GameState): GameState {
   const players = state.players.map((p) => {
     if (p.id !== currentPlayer.id) return p;
 
-    const newUsedIds = new Set(p.usedFlagIds);
-    allKnownFlags.forEach((f) => newUsedIds.add(f.id));
-
     return {
       ...p,
       acceptedFlags: [
@@ -442,7 +422,6 @@ export function acceptExPartner(state: GameState): GameState {
       totalAttempts: p.totalAttempts + allKnownFlags.length,
       currentStageIndex: p.currentStageIndex + allKnownFlags.length,
       currentPartnerName: rejectedPartner.partner.name,
-      usedFlagIds: newUsedIds,
     };
   });
 
@@ -568,9 +547,6 @@ export function acceptFlameback(state: GameState): GameState {
   const players = state.players.map((p) => {
     if (p.id !== currentPlayer.id) return p;
 
-    const newUsedIds = new Set(p.usedFlagIds);
-    allFlags.forEach((f) => newUsedIds.add(f.id));
-
     return {
       ...p,
       acceptedFlags: [
@@ -580,7 +556,6 @@ export function acceptFlameback(state: GameState): GameState {
       totalAttempts: p.totalAttempts + allFlags.length,
       currentStageIndex: p.currentStageIndex + allFlags.length,
       currentPartnerName: rejectedPartner.partner.name,
-      usedFlagIds: newUsedIds,
     };
   });
 
@@ -799,7 +774,7 @@ const STORAGE_VERSION = 2;
 interface SerializedGameState {
   version?: number;
   screen: string;
-  players: Array<Omit<Player, 'usedFlagIds'> & { usedFlagIds: number[] }>;
+  players: Player[];
   currentPlayerIndex: number;
   currentTurn: Turn | null;
   globalUsedFlagIds: number[];
@@ -817,10 +792,7 @@ export function saveGameState(state: GameState): void {
   const serialized: SerializedGameState = {
     version: STORAGE_VERSION,
     screen: state.screen,
-    players: state.players.map((p) => ({
-      ...p,
-      usedFlagIds: [...p.usedFlagIds],
-    })),
+    players: state.players,
     currentPlayerIndex: state.currentPlayerIndex,
     currentTurn: state.currentTurn,
     globalUsedFlagIds: [...state.globalUsedFlagIds],
@@ -850,10 +822,7 @@ export function loadGameState(): GameState | null {
 
     return {
       screen: data.screen as GameState['screen'],
-      players: data.players.map((p) => ({
-        ...p,
-        usedFlagIds: new Set(p.usedFlagIds),
-      })),
+      players: data.players,
       currentPlayerIndex: data.currentPlayerIndex,
       currentTurn: data.currentTurn ?? null,
       globalUsedFlagIds: new Set(data.globalUsedFlagIds),

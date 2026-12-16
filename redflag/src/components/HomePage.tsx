@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Flag, Heart, Info, X, ChevronRight, Users, Shuffle, CheckCircle, MessageCircle } from 'lucide-react';
-import logoImg from '../assets/logo.png';
+import logoImg from '../assets/logo.webp';
 import ProposeRedFlag from './ProposeRedFlag';
 
 interface HomePageProps {
@@ -38,7 +38,7 @@ export default function HomePage({ onStart }: HomePageProps) {
         <div
           style={{
             position: 'absolute',
-            inset: -40,
+            inset: -80,
             backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(`
               <svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'>
                 <text x='10' y='20' font-size='14' fill='%23EF4444' opacity='0.10' transform='rotate(-15 10 20)'>&#9829;</text>
@@ -246,14 +246,14 @@ export default function HomePage({ onStart }: HomePageProps) {
           color: '#9CA3AF',
         }}
       >
-        <img src={`${import.meta.env.BASE_URL}logopriscio.svg`} alt="Priscio Collettivo" style={{ height: 16, width: 16 }} />
+        <img src={`${import.meta.env.BASE_URL}logopriscio.svg`} alt="Priscio Studio" style={{ height: 16, width: 16 }} />
         <a
           href="https://www.prisciocollettivo.com/"
           target="_blank"
           rel="noopener noreferrer"
           style={{ color: 'inherit', textDecoration: 'none' }}
         >
-          Un gioco di Priscio Collettivo
+          Un gioco di Priscio Studio
         </a>
       </footer>
 
@@ -271,8 +271,7 @@ export default function HomePage({ onStart }: HomePageProps) {
             alignItems: 'center',
             justifyContent: 'center',
             padding: 16,
-            background: 'rgba(26,26,46,0.5)',
-            backdropFilter: 'blur(8px)',
+            background: 'rgba(26,26,46,0.6)',
             animation: 'fadeIn 0.2s ease-out',
           }}
           onClick={() => setShowInstructions(false)}

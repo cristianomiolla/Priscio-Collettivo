@@ -5,41 +5,26 @@ const it = {
     "nav.work": "Work",
     "nav.cta": "Contattaci",
 
-    // Home - Typewriter
-    "tw.sequences": [
-        {
-            heading: "🎨 Facciamo design",
-            lines: [
-                "per testare la tua idea 💡",
-                "per sviluppare il tuo progetto 🚀",
-                "per creare la veste migliore per il tuo sito o la tua app ✨"
-            ]
-        },
-        {
-            heading: "🎬 Facciamo animazione",
-            lines: [
-                "per i contenuti del tuo brand 📢",
-                "per presentare il tuo prodotto 📦",
-                "per cortometraggi 🎥"
-            ]
-        }
+    // Home - frase fissa + frasi che cambiano (una per sagoma: brand, app, social, idea)
+    "hero.lead": "Diamo forma",
+    "hero.phrases": [
+        "al tuo brand",
+        "alla tua app",
+        "ai tuoi social",
+        "alla tua idea"
     ],
 
     // Servizi
     "servizi.title": "I Nostri Servizi",
-    "servizi.subtitle": "Scopri cosa possiamo fare per te.",
-    "servizi.card1.title": "Visione & Strategia di Progetto",
-    "servizi.card1.p1": "Lavoriamo sull'idea, sugli obiettivi e sul contesto.",
-    "servizi.card1.p2": "Impostiamo una visione solida per prendere decisioni coerenti su design, prodotto ed esperienza.",
-    "servizi.card2.title": "Brand & Visual System",
-    "servizi.card2.p1": "Creiamo identità visive uniche che raccontano la tua storia.",
-    "servizi.card2.p2": "Non solo loghi, ma linguaggi visivi completi: colori, tipografia, elementi grafici per distinguerti nel mercato.",
-    "servizi.card3.title": "Web Design & UI/UX",
-    "servizi.card3.p1": "Trasformiamo idee e bisogni specifici in prodotti digitali intuitivi.",
-    "servizi.card3.p2": "Realizziamo siti web, landing page e app mobile per coinvolgere il tuo pubblico curando struttura, UX e UI.",
-    "servizi.card4.title": "Animazioni & Motion Design",
-    "servizi.card4.p1": "Usiamo il movimento come linguaggio per raccontare i progetti.",
-    "servizi.card4.p2": "Progettiamo animazioni e motion per i contenuti del tuo brand nei canali digitali.",
+    "servizi.subtitle": "Quattro mestieri, raccontati con i lavori che abbiamo fatto.",
+    "servizi.brand.title": "Identità visive",
+    "servizi.brand.text": "Disegniamo loghi, colori e caratteri che lavorano insieme e ti rendono riconoscibile ovunque, dall'icona di un'app a un manifesto.",
+    "servizi.illustration.title": "Illustrazione e graphic design",
+    "servizi.illustration.text": "Creiamo personaggi, sticker, copertine e grafiche promozionali, con uno stile pensato per ogni progetto.",
+    "servizi.ui.title": "Interfacce, UI e UX",
+    "servizi.ui.text": "Progettiamo app e siti come si progetta un edificio: prima la struttura e i percorsi, poi le schermate e i dettagli.",
+    "servizi.motion.title": "Animazione e motion design",
+    "servizi.motion.text": "Diamo movimento a personaggi, loghi e storie per i social, il web e il video.",
 
     // Work
     "work.title": "I Nostri Lavori",
@@ -68,9 +53,5 @@ const it = {
     "overlay.scroll": "Scorri",
 
     // Footer
-    "footer.copy": "&copy; 2026 Priscio Collettivo. Tutti i diritti riservati.",
-
-    // SEO
-    "meta.description": "Diamo forma alle idee con strategia, design e motion per creare identità ed esperienze digitali.",
-    "meta.og.description": "Diamo forma alle idee con strategia, design e motion per creare identità ed esperienze digitali."
+    "footer.copy": "&copy; 2026 Priscio Studio. Tutti i diritti riservati."
 };

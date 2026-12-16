@@ -1,9 +1,7 @@
-import './index.css';
 import { useGame } from './hooks/useGame';
 import HomePage from './components/HomePage';
 import SetupPage from './components/SetupPage';
 import TurnIntro from './components/TurnIntro';
-import SuspenseScreen from './components/SuspenseScreen';
 import SwipeCard from './components/SwipeCard';
 import ResultsScreen from './components/ResultsScreen';
 import GreenFlagOffer from './components/GreenFlagOffer';
@@ -41,14 +39,6 @@ function App() {
           selectedNumber={state.currentTurn.redFlag.id}
           onComplete={() => goToScreen('swipe')}
           isSamePartner={state.currentTurn.acceptedInTurn.length > 0}
-        />
-      )}
-
-      {state.screen === 'suspense' && (
-        <SuspenseScreen
-          onComplete={() => goToScreen('swipe')}
-          isSamePartner={state.currentTurn !== null && state.currentTurn.acceptedInTurn.length > 0}
-          currentStageIndex={currentPlayer?.currentStageIndex ?? 0}
         />
       )}
 

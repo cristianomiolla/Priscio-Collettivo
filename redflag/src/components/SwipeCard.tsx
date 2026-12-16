@@ -7,10 +7,10 @@ import ProgressBar from './ProgressBar';
 import ConfirmModal from './ConfirmModal';
 import { playSwipeAccept, playSwipeReject, playFlipReveal } from '../utils/sounds';
 
-const illustrationModules = import.meta.glob('../assets/illustration/*.png', { eager: true, import: 'default' }) as Record<string, string>;
+const illustrationModules = import.meta.glob('../assets/illustration/*.webp', { eager: true, import: 'default' }) as Record<string, string>;
 const illustrations: Record<number, string> = {};
 for (const path in illustrationModules) {
-  const match = path.match(/\/(\d+)\.png$/);
+  const match = path.match(/\/(\d+)\.webp$/);
   if (match) illustrations[Number(match[1])] = illustrationModules[path];
 }
 

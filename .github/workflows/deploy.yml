@@ -42,7 +42,6 @@ jobs:
           mkdir -p _site/redflag
           cp -r index.html CNAME README.md _site/ 2>/dev/null || true
           cp -r "google search console verify.html" _site/ 2>/dev/null || true
-          cp -r fiverr_previews.html _site/ 2>/dev/null || true
           cp -r project _site/ 2>/dev/null || true
           cp -r redflag/dist/* _site/redflag/
 

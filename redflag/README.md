@@ -1,32 +1,9 @@
-# React + TypeScript + Vite
+# Red Flag Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Gioco client-side (React, Vite, TypeScript, Tailwind) pubblicato sotto `/redflag/`.
 
-Currently, two official plugins are available:
+- `npm ci` installa le dipendenze
+- `npm run dev` avvia il gioco in locale
+- `npm run build` crea la versione da pubblicare (lo fa anche la GitHub Action a ogni push su `main`)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Le illustrazioni stanno in `src/assets/illustration/<id>.webp`, dove `<id>` e' quello della red flag in `src/data/redflags.json`.

@@ -8,18 +8,7 @@
 
 :root {
   --bg: #F0F0F0;
-  --surface: #FFFFFF;
-  --surface-dark: #1A1A2E;
-  --primary: #FCA5A5;
-  --primary-strong: #F87171;
-  --secondary: #FECACA;
-  --secondary-strong: #EF4444;
-  --accent-red: #F87171;
-  --accent-green: #4ADE80;
   --text-dark: #1A1A2E;
-  --text-muted: #6B7280;
-  --text-light: #FFFFFF;
-  --border: rgba(0,0,0,0.08);
 }
 
 body {
@@ -54,29 +43,6 @@ body {
   }
 }
 
-.delay-500 { animation-delay: 500ms; }
-.delay-700 { animation-delay: 700ms; }
-.delay-1000 { animation-delay: 1000ms; }
-
-@keyframes floatHeart {
-  0% {
-    opacity: 0;
-    transform: translateY(0) scale(0.5) rotate(0deg);
-  }
-  20% {
-    opacity: 0.8;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-80vh) scale(1.2) rotate(20deg);
-  }
-}
-
-@keyframes pulseRing {
-  0%, 100% { transform: scale(1); opacity: 0.5; }
-  50% { transform: scale(1.1); opacity: 1; }
-}
-
 @keyframes heartbeat {
   0%, 100% { transform: scale(1); }
   25% { transform: scale(1.2); }
@@ -89,35 +55,11 @@ body {
   40% { transform: scale(1); opacity: 1; }
 }
 
-@keyframes slideUp {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.2s ease-out forwards;
-}
-
-.animate-slide-up {
-  animation: slideUp 0.3s ease-out forwards;
-}
-
-/* Screen transitions */
-@keyframes screenFadeIn {
-  from { opacity: 0; transform: scale(0.97); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.screen-enter {
-  animation: screenFadeIn 0.35s ease-out forwards;
-}
-
 /* Progress bar: fit on narrow screens */
 @media (max-width: 380px) {
   .progress-label { font-size: 8px !important; }
 }
 
-/* Flip card */
 /* Small-screen card adjustments */
 @media (max-height: 700px) {
   .card-header { padding: 12px 20px !important; }
@@ -126,7 +68,6 @@ body {
   .card-avatar { width: 56px !important; height: 56px !important; font-size: 28px !important; margin-bottom: 6px !important; }
   .card-flag { padding: 12px 20px 10px !important; }
   .card-flag p { font-size: 15px !important; }
-  .card-hint { padding: 0 20px 10px !important; }
   .card-history { padding: 0 20px 10px !important; }
 }
 
@@ -137,7 +78,6 @@ body {
   .card-avatar { width: 44px !important; height: 44px !important; font-size: 22px !important; margin-bottom: 4px !important; }
   .card-flag { padding: 8px 16px 8px !important; }
   .card-flag p { font-size: 14px !important; }
-  .card-hint { padding: 0 16px 8px !important; font-size: 11px !important; }
   .card-history { padding: 0 16px 8px !important; }
 }
 
@@ -169,18 +109,6 @@ body {
   transform: rotateY(180deg);
 }
 
-/* Confetti mini burst */
-@keyframes confettiFall {
-  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
-  100% { opacity: 0; transform: translateY(60px) rotate(360deg); }
-}
-
-/* Progress bar glow */
-@keyframes progressGlow {
-  0%, 100% { box-shadow: 0 0 4px rgba(252, 165, 165, 0.3); }
-  50% { box-shadow: 0 0 12px rgba(252, 165, 165, 0.6); }
-}
-
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
@@ -193,11 +121,7 @@ body {
 
 /* Home background pattern */
 @keyframes patternScroll {
-  from { background-position: 0 0; }
-  to { background-position: 80px 80px; }
+  from { transform: translate(0, 0); }
+  to { transform: translate(80px, 80px); }
 }
 
-@keyframes shimmer {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 0.8; }
-}
