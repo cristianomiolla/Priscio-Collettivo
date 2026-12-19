@@ -165,7 +165,10 @@
         title.style.fontSize = f + 'px';
         shape.style.width = box[0] + 'px';
         shape.style.height = box[1] + 'px';
-        textEl.style.top = (top + eyeH + gap) * f + 'px';
+        // Scritta un po' piu' piccola del suo spazio, centrata in altezza: la mascotte non cambia
+        const textScale = 0.88;
+        textEl.style.fontSize = textScale + 'em';
+        textEl.style.top = (top + eyeH + gap + 1 - textScale) * f + 'px';
 
         // Occhi: stesse proporzioni della mascotte, centrati sopra la frase
         const scale = eyeH * f / 22.3;
