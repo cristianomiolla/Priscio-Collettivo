@@ -858,6 +858,18 @@ section:not(#home) .team-container {
 }
 .hamburger-menu { display: none; }
 
+/* Video invisibile che tiene la pagina a 60 fps (vedi main.js): deve restare "a schermo", quindi
+   niente display: none; e' del colore della navbar */
+.page-pace {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 2px;
+    z-index: 11;
+    pointer-events: none;
+}
+
 /* ===== CURSORE PERSONALIZZATO ===== */
 body, a, button { cursor: none; }
 #custom-cursor {

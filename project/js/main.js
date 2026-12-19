@@ -63,6 +63,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     [heroWrapper, document.querySelector('.sticker-strip')].forEach(row => rowsObserver.observe(row));
 
+    // ===== RITMO DELLA PAGINA =====
+    // Con due o piu' video in riproduzione Chrome porta tutta la pagina al loro ritmo (24-30 fps)
+    // e le animazioni vanno a scatti. Un video minuscolo a 60 fps, del colore della navbar,
+    // la tiene a 60. Solo su computer: sui telefoni consumerebbe batteria
+    if (window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 769px)').matches) {
+        const pace = document.createElement('video');
+        pace.className = 'page-pace';
+        pace.muted = pace.loop = pace.playsInline = true;
+        pace.preload = 'none';
+        pace.tabIndex = -1;
+        pace.setAttribute('aria-hidden', 'true');
+        pace.src = 'project/asset/ritmo.webm';
+        document.body.append(pace);
+
+        const updatePace = (e) => {
+            if (e.target === pace) return;
+            const playing = [...document.querySelectorAll('video')].filter(v => v !== pace && !v.paused).length;
+            if (playing < 2) pace.pause();
+            else if (pace.paused) pace.play().catch(() => {});
+        };
+        // Gli eventi dei video non risalgono la pagina: si ascoltano in fase di cattura
+        ['play', 'pause'].forEach(type => document.addEventListener(type, updatePace, true));
+    }
+
     // ===== GESTIONE OVERLAY PROGETTI =====
     const workItems = document.querySelectorAll('#work .work-item');
     const overlay = document.querySelector('#project-overlay');
@@ -373,11 +397,12 @@ document.addEventListener('DOMContentLoaded', () => {
             { progress: 0, x: 105, y: 50, rotation: -15, scale: 1 },
             { progress: 0.08, x: 92, y: 45, rotation: 10, scale: 1.05 },
             { progress: 0.2, x: 95, y: 60, rotation: -5, scale: 0.95 },
-            { progress: 0.35, x: 90, y: 75, rotation: 15, scale: 1 },
-            { progress: 0.5, x: 88, y: 90, rotation: -10, scale: 1.1 },
-            { progress: 0.6, x: 4, y: 85, rotation: 20, scale: 1 },
-            { progress: 0.72, x: 3, y: 60, rotation: -12, scale: 0.95 },
-            { progress: 0.85, x: 5, y: 35, rotation: 8, scale: 1.05 },
+            { progress: 0.32, x: 90, y: 75, rotation: 15, scale: 1 },
+            // Attraversa lo schermo in un tratto lungo: se e' corto, ogni scatto di rotella diventa un salto
+            { progress: 0.44, x: 88, y: 90, rotation: -10, scale: 1.1 },
+            { progress: 0.66, x: 4, y: 85, rotation: 20, scale: 1 },
+            { progress: 0.76, x: 3, y: 60, rotation: -12, scale: 0.95 },
+            { progress: 0.87, x: 5, y: 35, rotation: 8, scale: 1.05 },
             { progress: 1, x: 4, y: 15, rotation: -15, scale: 1 }
         ];
 
@@ -459,11 +484,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let isVisible = false;
 
-        // Gli occhi si animano solo mentre Spiky e' in vista
-        const animateEyes = (timestamp) => {
+        // Lo scroll decide solo la meta: Spiky la insegue un po' a ogni fotogramma
+        const FOLLOW = 110;     // ritardo dell'inseguimento in ms: piu' alto = piu' morbido
+        let goal = null;
+        let current = null;
+        let lastTime = 0;
+        let lastTransform = '';
+        const moveSpiky = (timestamp) => {
+            if (!current) current = { ...goal };     // appena compare parte gia' al suo posto
+            else {
+                const k = 1 - Math.exp(-Math.max(0, timestamp - lastTime) / FOLLOW);
+                for (const key in goal) current[key] += (goal[key] - current[key]) * k;
+            }
+            lastTime = timestamp;
+
+            centerX = (current.x / 100) * window.innerWidth;
+            centerY = (current.y / 100) * window.innerHeight;
+            const transform = `translate(${(centerX - spikySize / 2).toFixed(2)}px, ${(centerY - spikySize / 2).toFixed(2)}px) rotate(${current.rotation.toFixed(2)}deg) scale(${current.scale.toFixed(3)})`;
+            if (transform === lastTransform) return;
+            lastTransform = transform;
+            spiky.style.transform = transform;
+        };
+
+        // Spiky si anima solo mentre e' in vista
+        const animateSpiky = (timestamp) => {
             if (!isVisible) return;
+            moveSpiky(timestamp);
             updateEyes(timestamp);
-            requestAnimationFrame(animateEyes);
+            requestAnimationFrame(animateSpiky);
         };
 
         ScrollTrigger.create({
@@ -477,7 +525,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (!isVisible) {
                         container.classList.add('visible');
                         isVisible = true;
-                        requestAnimationFrame(animateEyes);
+                        current = null;
+                        requestAnimationFrame(animateSpiky);
                     }
                 } else {
                     if (isVisible) {
@@ -489,12 +538,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!isVisible) return;
 
                 const normalizedProgress = (progress - 0.05) / 0.93;
-                const pos = interpolateWaypoints(Math.max(0, Math.min(1, normalizedProgress)));
-
-                centerX = (pos.x / 100) * window.innerWidth;
-                centerY = (pos.y / 100) * window.innerHeight;
-
-                spiky.style.transform = `translate(${centerX - spikySize / 2}px, ${centerY - spikySize / 2}px) rotate(${pos.rotation}deg) scale(${pos.scale})`;
+                goal = interpolateWaypoints(Math.max(0, Math.min(1, normalizedProgress)));
             }
         });
 
