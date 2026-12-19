@@ -53,5 +53,10 @@ const it = {
     "overlay.scroll": "Scorri",
 
     // Footer
+    "footer.tagline": "Creative Design &amp; Visual Arts Studio",
+    "footer.where": "Dove siamo",
+    "footer.address": "Via Napoleone Colajanni 2<br>Bari",
+    "footer.write": "Scrivici",
+    "footer.follow": "Seguici",
     "footer.copy": "&copy; 2026 Priscio Studio. Tutti i diritti riservati."
 };

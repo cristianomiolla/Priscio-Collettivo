@@ -9,6 +9,7 @@ Sito statico di [prisciostudio.it](https://www.prisciostudio.it/), pubblicato co
 | `project/js/main.js` | Navbar, video, servizi, progetti, mascotte che segue lo scroll |
 | `project/js/hero.js` | Mascotte dell'apertura, che cambia forma con la frase |
 | `project/js/lingua.js` | Effetto del pulsante nell'apertura |
+| `project/js/footer.js` | Mascotte che sbuca nel footer |
 | `project/lang/it.js` | Tutti i testi |
 | `project/asset/hero/` | Video dell'apertura (`mobile/` = versioni leggere) |
 | `project/asset/servizi/` | Immagini e video della sezione Servizi |

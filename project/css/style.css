@@ -216,6 +216,11 @@ section:not(#home) .team-container {
     clip-path: inset(100% 0 0 0);
 }
 
+/* Niente lingua su telefoni e tablet */
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+    .cta-tongue { display: none; }
+}
+
 @media (max-width: 768px), (max-aspect-ratio: 1/1) {
     #home { --hero-gap: 8px; }
     /* I video di hero/mobile sono gia' ritagliati, grigi e scuriti: applicare il filtro
@@ -834,24 +839,6 @@ section:not(#home) .team-container {
     align-items: center;
     gap: 24px;
 }
-.social-icons {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-}
-.social-icons a {
-    color: var(--colore-secondario);
-    opacity: 0.7;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-}
-.social-icons a:hover {
-    opacity: 1;
-    transform: scale(1.1);
-}
-.social-icons svg {
-    width: 20px;
-    height: 20px;
-}
 .cta-button {
     display: block;
     background-color: var(--colore-accento);
@@ -1009,18 +996,111 @@ body, a, button { cursor: none; }
 footer {
     background-color: var(--colore-primario);
     color: var(--colore-secondario);
-    text-align: center;
-    padding: 24px;
-    font-size: 14px;
-    opacity: 0.8;
-    margin-left: 0;
-    width: 100%;
+    padding: 64px 48px 32px;
 }
-.footer-social-icons {
+.footer-main {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 32px 72px;
+    position: relative;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(243, 242, 241, 0.15);
+}
+.footer-logo {
+    display: block;
+    height: 60px;
+    width: auto;
+}
+.footer-logo text {
+    font-family: var(--font-principale);
+    font-weight: 400;
+}
+.footer-brand > a {
+    display: inline-block;
+    color: inherit;
+}
+.footer-brand p {
+    margin-top: 16px;
+    font-size: 16px;
+}
+.footer-col {
     display: flex;
-    justify-content: center;
-    gap: 24px;
-    margin-bottom: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+.footer-col h3 {
+    font-size: 14px;
+    color: var(--colore-accento);
+}
+.footer-col address { font-style: normal; }
+.footer-col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+.footer-col a:hover { color: var(--colore-accento); }
+.footer-col svg {
+    width: 18px;
+    height: 18px;
+}
+/* Finestra sopra la linea: la mascotte ci sale dentro quando il footer entra in vista */
+.footer-peek {
+    --lato: 190px;
+    position: absolute;
+    left: 31%;
+    bottom: 0;
+    width: var(--lato);
+    height: calc(var(--lato) * 0.85);   /* un po' d'aria sopra, per il rimbalzo */
+    overflow: hidden;
+    pointer-events: none;
+}
+.footer-peek svg {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: var(--lato);
+    transition: transform 0.35s ease-in;
+}
+.footer-peek.is-out svg {
+    transform: translateY(-69%);
+    transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.15s;
+}
+.footer-eye {
+    transform-origin: 50% 58.6%;        /* si chiude verso la palpebra */
+    animation: footerBlink 3.4s infinite;
+}
+@keyframes footerBlink {
+    0%, 95%, 100% { transform: none; }
+    96%, 99% { transform: scaleY(0.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .footer-peek svg,
+    .footer-peek.is-out svg { transition: none; }
+    .footer-eye { animation: none; }
+}
+/* Tablet: marchio sopra, colonne sotto, mascotte a destra */
+@media (max-width: 1250px) {
+    .footer-main {
+        grid-template-columns: auto auto auto 1fr;
+        gap: 40px 48px;
+    }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-peek {
+        --lato: min(170px, 18vw);
+        left: auto;
+        right: 0;
+    }
+}
+footer .footer-copy {
+    margin-top: 24px;
+    font-size: 13px;
+    color: rgba(243, 242, 241, 0.65);
 }
 
 /* ===== ELEMENTI SWIPE (nascosti su desktop) ===== */
@@ -1323,8 +1403,16 @@ footer {
 
     /* Footer */
     footer {
-        padding-bottom: calc(24px + 64px);
+        padding: 48px 24px calc(24px + 64px);
     }
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px 24px;
+        padding-bottom: 40px;
+    }
+    .footer-peek { --lato: 150px; }
+    .footer-logo { height: 52px; }
+    .footer-col { font-size: 15px; }
     /* Work gallery: 2 per riga su mobile */
     .work-gallery {
         grid-template-columns: repeat(2, 1fr);

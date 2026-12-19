@@ -503,7 +503,7 @@
             <a href="#home" class="navbar-brand">
                 <h1 class="studio-name">
                     <svg class="navbar-logo" viewBox="184 270 527 120" role="img" aria-label="Priscio Studio" xmlns="http://www.w3.org/2000/svg">
-                      <g>
+                      <g id="logo-priscio">
                         <g transform="translate(240.5 330) scale(.68) translate(-213.5 -295.3)">
                           <path fill="#E85A4F" d="M199.51,333.76s-20.11,32.23-41.1,15.08c0,0-13.01-10.65,10.05-30.46,0,0-38.44-2.07-36.08-26.61,0,0,1.77-19.22,36.67-13.9,0,0-14.79-30.46,2.07-41.1s32.82,13.9,32.82,13.9c0,0-2.37-41.99,17.74-39.92s14.79,55.89,14.79,55.89c0,0,31.34-30.75,44.65-15.97s-17.15,36.08-17.15,36.08c0,0,17.45,3.14,17.15,12.81,0,0-1.48,4.93-11.24,5.23,0,0,36.37,22.18,21.29,37.85,0,0-8.28,11.83-31.05-7.98,0,0,25.73,32.82,2.07,42.58s-38.44-23.06-38.44-23.06c0,0-1.48,14.79-14.79,12.72s-9.46-33.12-9.46-33.12Z"/>
                           <g>
@@ -569,19 +569,51 @@
         <button id="close-overlay">×</button>
     </div>
 
-    <!-- MODIFICA: FOOTER CON ICONE SOCIAL PER MOBILE -->
+    <!-- ======================= FOOTER ======================= -->
     <footer>
-        <!-- NUOVO: Contenitore per le icone social visibile solo su mobile -->
-        <div class="social-icons footer-social-icons">
-            <a href="https://www.instagram.com/prisciostudio/" target="_blank" rel="noopener noreferrer" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.2,5.2 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.2,5.2 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/></svg></a>
-            <a href="https://behance.net" target="_blank" rel="noopener noreferrer" title="Behance"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5,4.5H13.11C13.85,4.5 14.53,4.65 15.14,4.94C15.76,5.24 16.24,5.65 16.59,6.18C16.94,6.71 17.11,7.32 17.11,8C17.11,8.5 17,8.94 16.79,9.32C16.58,9.7 16.29,10 15.93,10.24C16.5,10.47 16.93,10.82 17.21,11.29C17.5,11.76 17.64,12.32 17.64,12.97C17.64,13.69 17.45,14.32 17.08,14.86C16.71,15.4 16.2,15.82 15.55,16.12C14.9,16.42 14.16,16.57 13.33,16.57H6.5V4.5M8.77,9.56H12.92C13.39,9.56 13.76,9.43 14.03,9.17C14.3,8.91 14.44,8.57 14.44,8.16C14.44,7.76 14.31,7.43 14.04,7.17C13.77,6.91 13.4,6.78 12.92,6.78H8.77V9.56M8.77,14.29H13.33C13.83,14.29 14.23,14.15 14.53,13.87C14.83,13.59 14.98,13.22 14.98,12.76C14.98,12.32 14.84,11.96 14.56,11.68C14.28,11.4 13.9,11.26 13.42,11.26H8.77V14.29M18.64,7.68H21.5V6.5H18.64V7.68Z"/></svg></a>
-            <a href="https://www.linkedin.com/company/priscio-studio/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19,3A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3H19M18.5,18.5V13.2A3.26,3.26 0 0,0 15.24,9.94C14.39,9.94 13.4,10.43 12.9,11.2V10.13H10.13V18.5H12.9V13.57C12.9,12.8 13.54,12.17 14.31,12.17C15.08,12.17 15.71,12.8 15.71,13.57V18.5H18.5M6.88,8.56A1.68,1.68 0 0,0 8.56,6.88C8.56,6 7.88,5.32 7.06,5.32C6.24,5.32 5.56,6 5.56,6.88C5.56,7.76 6.24,8.56 7.06,8.56C7.08,8.56 7.1,8.56 7.12,8.56L6.88,8.56M8.27,18.5V10.13H5.56V18.5H8.27Z"/></svg></a>
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="#home" aria-label="Priscio Studio, torna all'inizio">
+                    <svg class="footer-logo" viewBox="184 270 527 120" aria-hidden="true"><use href="#logo-priscio"/></svg>
+                </a>
+                <p data-i18n="footer.tagline">Creative Design &amp; Visual Arts Studio</p>
+            </div>
+            <div class="footer-col">
+                <h3 data-i18n="footer.where">Dove siamo</h3>
+                <address data-i18n="footer.address">Via Napoleone Colajanni 2<br>Bari</address>
+            </div>
+            <div class="footer-col">
+                <h3 data-i18n="footer.write">Scrivici</h3>
+                <a href="mailto:info@prisciostudio.it">info@prisciostudio.it</a>
+            </div>
+            <div class="footer-col">
+                <h3 data-i18n="footer.follow">Seguici</h3>
+                <a href="https://www.instagram.com/prisciostudio/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.2,5.2 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.2,5.2 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/></svg>Instagram</a>
+                <a href="https://www.linkedin.com/company/priscio-studio/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M19,3A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3H19M18.5,18.5V13.2A3.26,3.26 0 0,0 15.24,9.94C14.39,9.94 13.4,10.43 12.9,11.2V10.13H10.13V18.5H12.9V13.57C12.9,12.8 13.54,12.17 14.31,12.17C15.08,12.17 15.71,12.8 15.71,13.57V18.5H18.5M6.88,8.56A1.68,1.68 0 0,0 8.56,6.88C8.56,6 7.88,5.32 7.06,5.32C6.24,5.32 5.56,6 5.56,6.88C5.56,7.76 6.24,8.56 7.06,8.56C7.08,8.56 7.1,8.56 7.12,8.56L6.88,8.56M8.27,18.5V10.13H5.56V18.5H8.27Z"/></svg>LinkedIn</a>
+            </div>
+            <!-- La mascotte sbuca da dietro la linea -->
+            <div class="footer-peek" aria-hidden="true">
+                <svg viewBox="128 209.5 171 171">
+                    <path fill="#E85A4F" d="M199.51,333.76s-20.11,32.23-41.1,15.08c0,0-13.01-10.65,10.05-30.46,0,0-38.44-2.07-36.08-26.61,0,0,1.77-19.22,36.67-13.9,0,0-14.79-30.46,2.07-41.1s32.82,13.9,32.82,13.9c0,0-2.37-41.99,17.74-39.92s14.79,55.89,14.79,55.89c0,0,31.34-30.75,44.65-15.97s-17.15,36.08-17.15,36.08c0,0,17.45,3.14,17.15,12.81,0,0-1.48,4.93-11.24,5.23,0,0,36.37,22.18,21.29,37.85,0,0-8.28,11.83-31.05-7.98,0,0,25.73,32.82,2.07,42.58s-38.44-23.06-38.44-23.06c0,0-1.48,14.79-14.79,12.72s-9.46-33.12-9.46-33.12Z"/>
+                    <g class="footer-eye" id="footer-eye-left">
+                      <clipPath id="footer-clip-left"><path d="M186.01,309.64c.55.11,1.15.13,1.71.13,7.96,0,15.92,0,23.88,0,.93,0,1.94-.03,2.67-.6.83-.66,1.04-1.84,1.08-2.9.72-16.41-21.24-26.27-29.77-10.06-1.43,2.71-4.45,12.45.42,13.44Z"/></clipPath>
+                      <path fill="#fff" d="M186.01,309.64c.55.11,1.15.13,1.71.13,7.96,0,15.92,0,23.88,0,.93,0,1.94-.03,2.67-.6.83-.66,1.04-1.84,1.08-2.9.72-16.41-21.24-26.27-29.77-10.06-1.43,2.71-4.45,12.45.42,13.44Z"/>
+                      <g clip-path="url(#footer-clip-left)"><ellipse fill="#1D2125" id="footer-pupil-left" cx="207.5" cy="303" rx="10" ry="14"/></g>
+                    </g>
+                    <g class="footer-eye" id="footer-eye-right">
+                      <clipPath id="footer-clip-right"><path d="M223.1,309.64c.55.11,1.15.13,1.71.13,7.96,0,15.92,0,23.88,0,.93,0,1.94-.03,2.67-.6.83-.66,1.04-1.84,1.08-2.9.72-16.41-21.24-26.27-29.77-10.06-1.43,2.71-4.45,12.45.42,13.44Z"/></clipPath>
+                      <path fill="#fff" d="M223.1,309.64c.55.11,1.15.13,1.71.13,7.96,0,15.92,0,23.88,0,.93,0,1.94-.03,2.67-.6.83-.66,1.04-1.84,1.08-2.9.72-16.41-21.24-26.27-29.77-10.06-1.43,2.71-4.45,12.45.42,13.44Z"/>
+                      <g clip-path="url(#footer-clip-right)"><ellipse fill="#1D2125" id="footer-pupil-right" cx="244.6" cy="303" rx="10" ry="14"/></g>
+                    </g>
+                </svg>
+            </div>
         </div>
-        <p data-i18n="footer.copy">&copy; 2026 Priscio Studio. Tutti i diritti riservati.</p>
+        <p class="footer-copy" data-i18n="footer.copy">&copy; 2026 Priscio Studio. Tutti i diritti riservati.</p>
     </footer>
 
     <!-- ======================= JAVASCRIPT CONSOLIDATO ======================= -->
     <script src="project/js/main.js"></script>
+    <script src="project/js/footer.js"></script>
 
     <!-- Hero: Spiky prende la forma di quello che dice la frase -->
     <script src="project/js/hero.js"></script>

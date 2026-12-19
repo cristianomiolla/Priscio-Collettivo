@@ -1,5 +1,6 @@
 (function() {
     const button = document.querySelector('.hero-head .cta-button');
+    const tongue = button.querySelector('.cta-tongue');
     const body = button.querySelector('.tongue-body');
     const groove = button.querySelector('.tongue-groove');
     const shine = button.querySelector('.tongue-shine');
@@ -77,6 +78,7 @@
     };
 
     function show(from) {
+        if (!tongue.offsetWidth) return;   // nascosta su telefoni e tablet (style.css)
         W = button.offsetWidth;
         H = button.offsetHeight;
         if (rise.v < 0.05) {               // nasce dove entra il mouse
