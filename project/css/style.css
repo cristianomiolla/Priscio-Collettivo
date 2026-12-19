@@ -1128,6 +1128,7 @@ footer {
     .navbar {
         padding: 0 24px;
     }
+    .navbar-logo { height: 38px; }
     .navbar-right { display: none; }
     .hamburger-menu {
         display: flex;

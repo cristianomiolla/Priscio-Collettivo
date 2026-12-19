@@ -16,7 +16,7 @@ const it = {
 
     // Servizi
     "servizi.title": "I Nostri Servizi",
-    "servizi.subtitle": "Quattro mestieri, raccontati con i lavori che abbiamo fatto.",
+    "servizi.subtitle": "Quattro servizi, raccontati con i lavori che abbiamo fatto.",
     "servizi.brand.title": "Identità visive",
     "servizi.brand.text": "Disegniamo loghi, colori e caratteri che lavorano insieme e ti rendono riconoscibile ovunque, dall'icona di un'app a un manifesto.",
     "servizi.illustration.title": "Illustrazione e graphic design",
