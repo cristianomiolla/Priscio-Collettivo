@@ -131,7 +131,7 @@
     // ---------- Misure ----------
     const ctx = document.createElement('canvas').getContext('2d');
     const measure = (text, weight, spacing) => {   // larghezza in em
-        ctx.font = `${weight} 100px "Funnel Display", sans-serif`;
+        ctx.font = `${weight} 100px "Jost", sans-serif`;
         return ctx.measureText(text).width / 100 + text.length * spacing;
     };
     let index = 0;
@@ -307,6 +307,6 @@
     });
     // Il font arriva dopo: a quel punto le misure vanno rifatte
     if (document.fonts) {
-        document.fonts.load('800 100px "Funnel Display"').then(refresh, () => {});
+        document.fonts.load('800 100px "Jost"').then(refresh, () => {});
     }
 })();
