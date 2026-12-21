@@ -101,6 +101,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Contenuti di ogni tipo di progetto: attributi data-* in ordine di comparsa
         const overlayMedia = {
             'image': ['content'],
+            'video': ['video'],
+            'video-video-video-video': ['video', 'video2', 'video3', 'video4'],
             'image-video': ['image', 'video'],
             'video-image': ['video', 'image'],
             'image-video-video-image': ['image', 'video2', 'video', 'image2']
@@ -128,8 +130,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const descriptionWithLinks = description.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\n/g, '<br>');
             overlayDescription.innerHTML = descriptionWithLinks;
 
+            // Su schermi stretti usa la versione verticale, se il progetto ne ha una (data-*-mobile)
+            const isMobile = window.matchMedia('(max-width: 768px)').matches;
             overlayMediaContainer.replaceChildren(
-                ...overlayMedia[type].map(key => createMedia(key, item.dataset[key], title))
+                ...overlayMedia[type].map(key =>
+                    createMedia(key, (isMobile && item.dataset[key + 'Mobile']) || item.dataset[key], title))
             );
 
             // Resetta scroll all'inizio

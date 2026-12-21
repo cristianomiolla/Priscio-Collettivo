@@ -32,11 +32,9 @@
     
 
     <!-- Preload Critical Resources -->
-    <!-- Da riattivare con la sezione "I nostri lavori"
+    <link rel="preload" href="project/asset/works/bloodloop/preview.webp" as="image">
+    <link rel="preload" href="project/asset/works/mario-x-milano/preview.webp" as="image">
     <link rel="preload" href="project/asset/works/strush/preview.webp" as="image">
-    <link rel="preload" href="project/asset/works/pusho/preview.webp" as="image">
-    <link rel="preload" href="project/asset/works/metro/preview.webp" as="image">
-    -->
 
     <!-- Theme Color for Mobile -->
     <meta name="theme-color" content="#1D2125">
@@ -88,12 +86,12 @@
         <div class="home-bg-wrapper">
             <div class="home-bg-track scroll-left">
                 <div class="home-bg-card"><video data-hero="strush" muted loop playsinline preload="none"></video></div>
-                <div class="home-bg-card"><video data-hero="pusho" muted loop playsinline preload="none"></video></div>
+                <div class="home-bg-card"><video data-hero="mario-x-milano" muted loop playsinline preload="none"></video></div>
                 <div class="home-bg-card"><video data-hero="metro" muted loop playsinline preload="none"></video></div>
                 <div class="home-bg-card"><video data-hero="robot-luchan" muted loop playsinline preload="none"></video></div>
                 <!-- Copia per il loop continuo -->
                 <div class="home-bg-card"><video data-hero="strush" muted loop playsinline preload="none"></video></div>
-                <div class="home-bg-card"><video data-hero="pusho" muted loop playsinline preload="none"></video></div>
+                <div class="home-bg-card"><video data-hero="mario-x-milano" muted loop playsinline preload="none"></video></div>
                 <div class="home-bg-card"><video data-hero="metro" muted loop playsinline preload="none"></video></div>
                 <div class="home-bg-card"><video data-hero="robot-luchan" muted loop playsinline preload="none"></video></div>
             </div>
@@ -212,8 +210,7 @@
                             </button>
                         </div>
                         <div class="brand-logo"><video src="project/asset/hero/strush.webm" poster="project/asset/servizi/strush-logo-anim.webp" aria-label="Logo animato di Strush" muted loop playsinline preload="none"></video></div>
-                        <div class="brand-type"><img src="project/asset/servizi/strush-type.webp" alt="Daniel Sans, il carattere di Strush" loading="lazy"></div>
-                        <div class="brand-colors" role="img" aria-label="Palette di Strush: viola primario, verde secondario, nero neutro"><span>PRIMARY</span><span>SECONDARY</span><span>NEUTRAL</span></div>
+                        <div class="brand-mario"><video src="project/asset/works/mario-x-milano/video.webm" poster="project/asset/servizi/mario-x-milano.webp" aria-label="Logo animato di Mario X Milano" muted loop playsinline preload="none"></video></div>
                     </div>
                 </article>
 
@@ -321,12 +318,41 @@
         </section>
 
     <!-- ================== SEZIONE WORK (con autore del progetto) ====================== -->
-        <!-- "I nostri lavori" e' nascosta: per riattivarla togli "hidden" qui e dalla voce "Work" del menu,
-             e riattiva i tre preload in cima alla pagina -->
-        <section id="work" hidden>
+        <section id="work">
             <h2 data-i18n="work.title">I Nostri Lavori</h2>
             <p data-i18n="work.subtitle">Una selezione dei nostri progetti più recenti.</p>
             <div class="work-gallery">
+                <!-- Bloodloop: Copertina videogioco -->
+                <div class="work-item"
+                    data-title="Bloodloop"
+                    data-description="Progetto di character design e sviluppo delle copertine ufficiali per il videogioco Bloodloop.
+Il lavoro si concentra sulla definizione dell’identità visiva dei personaggi e sulla creazione di materiali promozionali coerenti con l’estetica e il tono del gioco."
+                    data-i18n-desc="work.bloodloop.desc"
+                    data-type="image"
+                    data-content="project/asset/works/bloodloop/image.webp">
+                    <img src="project/asset/works/bloodloop/preview.webp" alt="Anteprima Bloodloop" loading="lazy">
+                    <div class="work-item-chips">
+                        <span class="work-chip">graphic design</span>
+                    </div>
+                    <div class="work-item-marquee"><span>Bloodloop --- Bloodloop --- Bloodloop --- </span></div>
+                </div>
+
+                <!-- Mario X Milano: video orizzontale, verticale su mobile -->
+                <div class="work-item"
+                    data-title="Mario X Milano"
+                    data-description="Logo animation per Mario X Milano. Il segno del logo prende vita tra illustrazioni a linea di Milano e della vita in città."
+                    data-i18n-desc="work.mario.desc"
+                    data-type="video"
+                    data-video="project/asset/works/mario-x-milano/video.webm"
+                    data-video-mobile="project/asset/works/mario-x-milano/video-verticale.webm">
+                    <img src="project/asset/works/mario-x-milano/preview.webp" alt="Anteprima Mario X Milano" loading="lazy">
+                    <div class="work-item-chips">
+                        <span class="work-chip">logo animation</span>
+                        <span class="work-chip">motion</span>
+                    </div>
+                    <div class="work-item-marquee"><span>Mario X Milano --- Mario X Milano --- Mario X Milano --- </span></div>
+                </div>
+
                 <!-- Strush: Immagine + Video2 + Video + Immagine2 -->
                 <div class="work-item"
                     data-title="Strush"
@@ -347,117 +373,23 @@
                     <div class="work-item-marquee"><span>Strush --- Strush --- Strush --- </span></div>
                 </div>
 
-                <!-- Ninja -->
+                <!-- Curling Canada: spot + tre clip degli effetti -->
                 <div class="work-item"
-                    data-title="Ninja"
-                    data-description="Animazione di una scena di combattimento, con character design originale in stile flat e palette vivace. Il progetto esplora dinamismo, timing e fluidità del movimento per dare vita a uno scontro espressivo e ritmato."
-                    data-i18n-desc="work.ninja.desc"
-                    data-type="video-image"
-                    data-video="project/asset/works/ninja/ninja.webm"
-                    data-image="project/asset/works/ninja/image.webp">
-                    <img src="project/asset/works/ninja/preview.webp" alt="Anteprima Ninja" loading="lazy">
+                    data-title="Curling Canada"
+                    data-description="Effetti visivi in animazione per lo spot dei BKT World Men's Curling Championship 2027 di Curling Canada.
+Abbiamo curato gli effetti disegnati a mano che si integrano con le riprese reali: fiamme, scie, linee di energia e grafiche che sottolineano la tensione e l'esplosività di ogni tiro."
+                    data-i18n-desc="work.curling.desc"
+                    data-type="video-video-video-video"
+                    data-video="project/asset/works/curling-canada/video.webm"
+                    data-video2="project/asset/works/curling-canada/clip-01.webm"
+                    data-video3="project/asset/works/curling-canada/clip-02.webm"
+                    data-video4="project/asset/works/curling-canada/clip-07.webm">
+                    <img src="project/asset/works/curling-canada/preview.webp" alt="Anteprima Curling Canada" loading="lazy">
                     <div class="work-item-chips">
-                        <span class="work-chip">motion</span>
+                        <span class="work-chip">VFX</span>
                         <span class="work-chip" data-i18n="chip.animazione">animazione</span>
                     </div>
-                    <div class="work-item-marquee"><span>Ninja --- Ninja --- Ninja --- </span></div>
-                </div>
-
-                <!-- Pusho: App UI/UX, Logo, Animazione, Sito Web -->
-                <div class="work-item"
-                    data-title="Pusho"
-                    data-description="Progettazione completa per Pusho: creazione del logo, UI/UX design dell'app, animazione del brand e sviluppo del sito web.
-👉 [Scopri il sito](http://www.pusho.it/)"
-                    data-i18n-desc="work.pusho.desc"
-                    data-type="image-video"
-                    data-image="project/asset/works/pusho/image2.webp"
-                    data-video="project/asset/works/pusho/video.mp4">
-                    <img src="project/asset/works/pusho/preview.webp" alt="Anteprima Pusho" loading="lazy">
-                    <div class="work-item-chips">
-                        <span class="work-chip">logo</span>
-                        <span class="work-chip">UI/UX</span>
-                        <span class="work-chip" data-i18n="chip.animazione">animazione</span>
-                        <span class="work-chip">web design</span>
-                    </div>
-                    <div class="work-item-marquee"><span>Pusho --- Pusho --- Pusho --- </span></div>
-                </div>
-
-                <!-- Metro -->
-                <div class="work-item"
-                    data-title="ATM Milano"
-                    data-description="Progetto di animazione ambientato nell’ATM di Milano, focalizzato sulla rappresentazione dei flussi urbani e delle dinamiche collettive. Il lavoro esplora ritmo, movimento e composizione per tradurre in linguaggio visivo l’energia e la complessità della vita cittadina."
-                    data-i18n-desc="work.metro.desc"
-                    data-type="video-image"
-                    data-video="project/asset/works/metro/video.webm"
-                    data-image="project/asset/works/metro/image.webp">
-                    <img src="project/asset/works/metro/preview.webp" alt="Anteprima Metro" loading="lazy">
-                    <div class="work-item-chips">
-                        <span class="work-chip">motion</span>
-                        <span class="work-chip" data-i18n="chip.animazione">animazione</span>
-                    </div>
-                    <div class="work-item-marquee"><span>ATM Milano --- ATM Milano --- ATM Milano --- </span></div>
-                </div>
-
-                <!-- Esempio 4: Video + Immagine -->
-                <div class="work-item"
-                    data-title="Robot LuChan"
-                    data-description="Progetto di character design, rigging e run cycle animation per un robot ispirato allo stile giapponese. Il lavoro esplora la fusione tra estetica e funzionalità attraverso un movimento fluido e dinamico."
-                    data-i18n-desc="work.robot.desc"
-                    data-type="video-image"
-                    data-video="project/asset/works/robot-luchan/video.webm"
-                    data-image="project/asset/works/robot-luchan/image.webp">
-                    <img src="project/asset/works/robot-luchan/preview.webp" alt="Anteprima Robot LuChan" loading="lazy">
-                    <div class="work-item-chips">
-                        <span class="work-chip">motion</span>
-                        <span class="work-chip">character design</span>
-                    </div>
-                    <div class="work-item-marquee"><span>Robot LuChan --- Robot LuChan --- Robot LuChan --- </span></div>
-                </div>
-
-                                <!-- Esempio 3: Video + Immagine -->
-                <div class="work-item"
-                    data-title="Alfred Hitchcock Presents"
-                    data-description="Animazione di una walk cycle attraverso il rigging del personaggio. Il progetto è una rielaborazione dell'open title della serie del 1955 'Alfred Hitchcock Presents'."
-                    data-i18n-desc="work.hitchcock.desc"
-                    data-type="video-image"
-                    data-video="project/asset/works/alfred-hitchcock-presents/video.webm"
-                    data-image="project/asset/works/alfred-hitchcock-presents/image.webp">
-                    <img src="project/asset/works/alfred-hitchcock-presents/preview.webp" alt="Anteprima Alfred Hitchcock Presents" loading="lazy">
-                    <div class="work-item-chips">
-                        <span class="work-chip">motion</span>
-                        <span class="work-chip">character design</span>
-                    </div>
-                    <div class="work-item-marquee"><span>Alfred Hitchcock Presents --- Alfred Hitchcock Presents --- Alfred Hitchcock Presents --- </span></div>
-                </div>
-
-                <!-- Bloodloop: Copertina videogioco -->
-                <div class="work-item"
-                    data-title="Bloodloop"
-                    data-description="Progetto di character design e sviluppo delle copertine ufficiali per il videogioco Bloodloop. Il lavoro si concentra sulla definizione dell’identità visiva dei personaggi e sulla creazione di materiali promozionali coerenti con l’estetica e il tono del gioco."
-                    data-i18n-desc="work.bloodloop.desc"
-                    data-type="image"
-                    data-content="project/asset/works/bloodloop/image.webp">
-                    <img src="project/asset/works/bloodloop/preview.webp" alt="Anteprima Bloodloop" loading="lazy">
-                    <div class="work-item-chips">
-                        <span class="work-chip">graphic design</span>
-                    </div>
-                    <div class="work-item-marquee"><span>Bloodloop --- Bloodloop --- Bloodloop --- </span></div>
-                </div>
-
-                <!-- Esempio 6: Immagine + Video -->
-                <div class="work-item"
-                    data-title="Flink"
-                    data-description="Analisi preliminare del problema, strutturazione dei flussi UX e prototipazione dell'MVP della piattaforma, comprendente tutte le funzionalità minime necessarie per la validazione dell'idea di startup."
-                    data-i18n-desc="work.flink.desc"
-                    data-type="image-video"
-                    data-video="project/asset/works/flink/video.webm"
-                    data-image="project/asset/works/flink/image.webp">
-                    <img src="project/asset/works/flink/preview.webp" alt="Anteprima Flink" loading="lazy">
-                    <div class="work-item-chips">
-                        <span class="work-chip" data-i18n="chip.prototipo">prototipo</span>
-                        <span class="work-chip">UI/UX</span>
-                    </div>
-                    <div class="work-item-marquee"><span>Flink --- Flink --- Flink --- </span></div>
+                    <div class="work-item-marquee"><span>Curling Canada --- Curling Canada --- Curling Canada --- </span></div>
                 </div>
             </div>
         </section>
@@ -530,7 +462,7 @@
             <ul class="nav-links">
                 <li><a href="#home" data-i18n="nav.home">Home</a></li>
                 <li><a href="#servizi" data-i18n="nav.servizi">Servizi</a></li>
-                <li hidden><a href="#work" data-i18n="nav.work">Work</a></li>
+                <li><a href="#work" data-i18n="nav.work">Work</a></li>
             </ul>
             <div class="navbar-right">
                 <a href="mailto:info@prisciostudio.it" class="cta-button" data-i18n="nav.cta">Contattaci</a>

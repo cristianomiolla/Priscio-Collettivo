@@ -467,8 +467,8 @@ section:not(#home) .team-container {
 /* Identita' visive: tavola del marchio Strush */
 .media-brand {
     display: grid;
-    --tile: 120px; /* lato del quadrato della palette */
-    grid-template-columns: 1.3fr 1fr var(--tile);
+    --tile: 120px; /* altezza della riga in basso (logo Strush e Mario X Milano) */
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: minmax(0, 1fr) var(--tile);
     gap: 2px;
 }
@@ -494,26 +494,9 @@ section:not(#home) .team-container {
 .sound-toggle path:not([fill]) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .sound-toggle[aria-pressed="true"] .sound-off,
 .sound-toggle[aria-pressed="false"] .sound-on { display: none; }
-.brand-type { background: #fff; padding: 14px; }
-.brand-type img { object-fit: contain; }
-.brand-colors {
-    display: grid;
-    grid-template: 1fr 1fr / 61fr 39fr;
-    container-type: inline-size;
-}
-.brand-colors span {
-    display: flex;
-    align-items: flex-end;
-    min-width: 0;
-    padding: 4cqw;
-    font-size: 7.5cqw;
-    font-weight: 800;
-    line-height: 1;
-    color: #121212;
-    background: #84CD9D;
-}
-.brand-colors span:first-child { grid-column: 1 / -1; font-size: 9.5cqw; background: #9495EA; }
-.brand-colors span:last-child { font-size: 6.5cqw; color: #fff; background: #121212; }
+/* Logo animato di Mario X Milano: riempie la casella, tagliando sopra e sotto (la scritta e' al centro) */
+.brand-mario { background: #ED442B; }
+.brand-mario video { object-fit: cover; }
 
 /* Illustrazione: copertina di Bloodloop e sticker di Strush */
 .media-illustration {
@@ -680,7 +663,6 @@ section:not(#home) .team-container {
     .service-text p { font-size: 16px; line-height: 1.45; }
     .service-media { border-left: 0; border-top: 2px solid var(--colore-primario); }
     .media-brand { --tile: 96px; }
-    .brand-type { padding: 8px; }
     .ae-name em { display: none; }
     /* Copertina intera (16:9), il resto agli sticker. Se manca spazio si accorcia lei, tenendo il logo in vista */
     .media-illustration { grid-template-rows: minmax(0, max-content) minmax(72px, 1fr); }

@@ -13,7 +13,7 @@ Sito statico di [prisciostudio.it](https://www.prisciostudio.it/), pubblicato co
 | `project/lang/it.js` | Tutti i testi |
 | `project/asset/hero/` | Video dell'apertura (`mobile/` = versioni leggere) |
 | `project/asset/servizi/` | Immagini e video della sezione Servizi |
-| `project/asset/works/` | Progetti della sezione Work, per ora nascosta |
+| `project/asset/works/` | Progetti della sezione Work (`data-video-mobile` = versione verticale per mobile) |
 | `sorgenti/` | File originali, non pubblicati |
 | `redflag/` | Gioco Red Flag, pubblicato sotto `/redflag/` |
 
