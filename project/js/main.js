@@ -14,7 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ===== VIDEO HERO =====
-    // Si scaricano e girano solo quelli in vista; sugli schermi verticali si usa la versione leggera
+    // Si scaricano e girano solo quelli in vista; sugli schermi verticali si usa la versione leggera.
+    // Entrambe le versioni sono gia' grigie e scurite: i file in hero/ restano a colori per i Servizi
     const heroWrapper = document.querySelector('.home-bg-wrapper');
     const verticalScreen = window.matchMedia('(max-width: 768px), (max-aspect-ratio: 1/1)');
     const heroInView = new Set();
@@ -25,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
             video.pause();
             return;
         }
-        const src = `project/asset/hero/${verticalScreen.matches ? 'mobile/' : ''}${video.dataset.hero}.webm`;
+        const src = `project/asset/hero/${verticalScreen.matches ? 'mobile/' : 'desktop/'}${video.dataset.hero}.webm`;
         if (video.getAttribute('src') !== src) video.src = src;
         video.muted = true;
         video.play().catch((error) => {

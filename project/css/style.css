@@ -126,8 +126,6 @@ section:not(#home) .team-container {
     border-radius: 12px;
     overflow: hidden;
     margin-right: var(--hero-gap);
-    filter: var(--hero-filter);
-    transition: filter 0.5s ease;
 }
 .home-bg-card img,
 .home-bg-card video {
@@ -136,11 +134,9 @@ section:not(#home) .team-container {
     object-fit: cover;
     display: block;
 }
-
-/* Passandoci sopra, il lavoro torna a colori */
-@media (hover: hover) and (pointer: fine) {
-    .home-bg-card:hover { filter: none; }
-}
+/* I video di hero/desktop e hero/mobile sono gia' ritagliati, grigi e scuriti: applicare il filtro
+   a ogni fotogramma e' troppo pesante. Resta solo sull'immagine fissa */
+.home-bg-card img { filter: var(--hero-filter); }
 
 /* Spiky al centro, con la frase dentro. Le misure le calcola lo script della hero */
 .hero-head {
@@ -239,10 +235,7 @@ section:not(#home) .team-container {
 
 @media (max-width: 768px), (max-aspect-ratio: 1/1) {
     #home { --hero-gap: 8px; }
-    /* I video di hero/mobile sono gia' ritagliati, grigi e scuriti: applicare il filtro
-       a ogni fotogramma e' troppo pesante per i telefoni. Resta solo sull'immagine fissa */
-    .home-bg-card { aspect-ratio: 3 / 4; filter: none; }
-    .home-bg-card img { filter: var(--hero-filter); }
+    .home-bg-card { aspect-ratio: 3 / 4; }
     /* Card piccole: tre file centrate che riempiono lo schermo */
     .home-bg-wrapper { justify-content: center; }
     .home-bg-track {
