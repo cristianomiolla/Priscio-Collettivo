@@ -33,7 +33,7 @@ const it = {
     // Work - Descrizioni progetti
     "work.strush.desc": "Progettazione completa per Strush: brand identity, UI/UX dell'app e web design.\n👉 [Scopri il sito](https://www.strush.it/)",
     "work.curling.desc": "Effetti visivi in animazione per lo spot dei BKT World Men's Curling Championship 2027 di Curling Canada.\nAbbiamo curato gli effetti disegnati a mano che si integrano con le riprese reali: fiamme, scie, linee di energia e grafiche che sottolineano la tensione e l'esplosività di ogni tiro.",
-    "work.mario.desc": "Logo animation per Mario X Milano. Il segno del logo prende vita tra illustrazioni a linea di Milano e della vita in città.",
+    "work.mario.desc": "Logo animation per Mario X Milano di Mario Calabresi. Il segno del logo prende vita tra illustrazioni a linea di Milano e della vita in città.",
     "work.ninja.desc": "Animazione di una scena di combattimento, con character design originale in stile flat e palette vivace. Il progetto esplora dinamismo, timing e fluidità del movimento per dare vita a uno scontro espressivo e ritmato.",
     "work.pusho.desc": "Progettazione completa per Pusho: creazione del logo, UI/UX design dell'app, animazione del brand e sviluppo del sito web.\n👉 [Scopri il sito](http://www.pusho.it/)",
     "work.metro.desc": "Progetto di animazione ambientato nell'ATM di Milano, focalizzato sulla rappresentazione dei flussi urbani e delle dinamiche collettive. Il lavoro esplora ritmo, movimento e composizione per tradurre in linguaggio visivo l'energia e la complessità della vita cittadina.",
